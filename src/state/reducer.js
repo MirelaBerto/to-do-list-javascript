@@ -3,7 +3,7 @@ import { nextOccurrence } from '../lib/recurrence.js';
 export const initialState = {
   items: [],
   goals: [],
-  settings: { notifications: false, lastArea: 'pessoal', notified: {}, lastSummary: null },
+  settings: { notifications: false, lastArea: 'pessoal', notified: {}, lastSummary: null, name: '' },
 };
 
 function makeId() {

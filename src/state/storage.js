@@ -68,6 +68,7 @@ export function validateBackup(obj) {
       lastArea: AREAS.includes(s.lastArea) ? s.lastArea : 'pessoal',
       notified: isObj(s.notified) ? s.notified : {},
       lastSummary: typeof s.lastSummary === 'string' ? s.lastSummary : null,
+      name: typeof s.name === 'string' ? s.name.trim().slice(0, 40) : '',
     },
   };
 }

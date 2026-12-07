@@ -1,20 +1,15 @@
 import { useCallback, useState } from 'react';
-import { greeting, groupItems } from '../lib/groups.js';
+import { groupItems } from '../lib/groups.js';
 import { useStore } from '../state/store.jsx';
 import AreaFilter from './AreaFilter.jsx';
 import EditPanel from './EditPanel.jsx';
 import GoalCard from './GoalCard.jsx';
+import Greeting from './Greeting.jsx';
+import Hero from './Hero.jsx';
 import ItemList from './ItemList.jsx';
 import ItemRow from './ItemRow.jsx';
 import QuickAdd from './QuickAdd.jsx';
 import Toast from './Toast.jsx';
-
-function summary(hoje, atrasado) {
-  if (!hoje && !atrasado) return 'Nada para hoje 🎉';
-  const parts = [`${hoje} ${hoje === 1 ? 'coisa' : 'coisas'} hoje`];
-  if (atrasado) parts.push(`${atrasado} ${atrasado === 1 ? 'atrasada' : 'atrasadas'}`);
-  return `Você tem ${parts.join(' e ')}.`;
-}
 
 export default function Home({ today, now, area, onAreaChange, onOpenGoal }) {
   const { state, dispatch } = useStore();
@@ -38,9 +33,14 @@ export default function Home({ today, now, area, onAreaChange, onOpenGoal }) {
   return (
     <div className="layout">
       <div className="col-left">
-        <p className="greeting">
-          <strong>{greeting(now)}!</strong> {summary(g.hoje.length, g.atrasado.length)}
-        </p>
+        <Greeting now={now} name={state.settings.name} />
+        <Hero
+          today={today}
+          hoje={g.hoje.length}
+          atrasado={g.atrasado.length}
+          proximos={g.proximos.length}
+          metas={goals.length}
+        />
         <QuickAdd today={today} />
         {goals.length > 0 && (
           <section className="block">

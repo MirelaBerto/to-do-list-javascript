@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  addDays, diffDays, formatDay, isValidDay, nextDayOfMonth, nextWeekday, parseDay, toDay,
+  addDays, longDate, diffDays, formatDay, isValidDay, nextDayOfMonth, nextWeekday, parseDay, toDay,
 } from '../lib/dates.js';
 
 describe('toDay / parseDay', () => {
@@ -57,5 +57,13 @@ describe('formatDay', () => {
     expect(formatDay('2026-12-06', '2026-12-07')).toBe('ontem');
     expect(formatDay('2026-12-11', '2026-12-07')).toBe('sex 11/12');
     expect(formatDay('2027-12-05', '2026-12-07')).toBe('dom 05/12/27');
+  });
+});
+
+describe('longDate', () => {
+  test('weekday, day and month in full', () => {
+    expect(longDate('2026-12-07')).toBe('Segunda, 7 de dezembro');
+    expect(longDate('2027-03-01')).toBe('Segunda, 1 de março');
+    expect(longDate('2026-12-12')).toBe('Sábado, 12 de dezembro');
   });
 });

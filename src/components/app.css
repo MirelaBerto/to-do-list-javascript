@@ -146,3 +146,62 @@
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slide-up { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* ===== Saudação e cartão de destaque ===== */
+.greeting-row { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+.greeting-text { display: flex; flex-direction: column; min-width: 0; }
+.greeting-text span { color: var(--muted); font-size: 0.9rem; }
+.greeting-text strong {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.greeting-text span:only-child { color: var(--ink); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; }
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 26px;
+  padding: 20px;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+  pointer-events: none;
+}
+.hero-date { font-size: 0.8rem; color: #a1a1a6; }
+.hero-num {
+  margin: 2px 0 12px;
+  font-size: 3.2rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.hero-num span { font-size: 1.05rem; color: #a1a1a6; font-weight: 500; letter-spacing: -0.01em; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hero-pills span { font-size: 0.75rem; background: var(--ink-2); padding: 6px 11px; border-radius: 999px; }
+.hero-pills .pill-light { background: #fff; color: var(--ink); font-weight: 600; }

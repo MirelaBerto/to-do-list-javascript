@@ -57,6 +57,18 @@ export default function Settings({ onClose }) {
     <Modal title="Configurações" onClose={onClose}>
       <div className="settings">
         <section>
+          <h3>Perfil</h3>
+          <label className="field">
+            Como quer ser chamada?
+            <input
+              value={state.settings.name}
+              maxLength={40}
+              placeholder="Seu nome"
+              onChange={(e) => dispatch({ type: 'SET_SETTINGS', changes: { name: e.target.value } })}
+            />
+          </label>
+        </section>
+        <section>
           <h3>Lembretes</h3>
           <label className="switch-row">
             <span>
