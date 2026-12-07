@@ -21,7 +21,7 @@
   font-size: 1rem;
   padding: 8px 0;
 }
-.quickadd-input::placeholder { color: #a1a1a6; }
+.quickadd-input::placeholder { color: var(--hint); }
 
 .quickadd-send {
   flex: none;
@@ -52,7 +52,7 @@
 .area-toggle-btn.active { background: var(--ink); color: #fff; }
 
 .preview { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; align-items: center; }
-.preview-hint { color: #a1a1a6; font-size: 0.75rem; line-height: 1.4; }
+.preview-hint { color: var(--hint); font-size: 0.75rem; line-height: 1.4; }
 
 .chip {
   display: inline-flex;

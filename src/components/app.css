@@ -16,7 +16,6 @@
     gap: 28px;
     align-items: start;
   }
-  .col-left { position: sticky; top: 24px; }
 }
 
 .muted { color: var(--muted); margin: 0; }
