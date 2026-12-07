@@ -1,11 +1,11 @@
 import ItemRow from './ItemRow.jsx';
 
-export default function ItemList({ title, items, today, tone, onToggle, onOpen, showDate }) {
+export default function ItemList({ title, items, today, onToggle, onOpen, showDate }) {
   if (!items.length) return null;
   return (
-    <section className={`item-section ${tone ?? ''}`}>
-      <h2 className="section-title">
-        {title} <span className="count">{items.length}</span>
+    <section className="card list-card">
+      <h2 className="list-title">
+        {title} <span>{items.length}</span>
       </h2>
       <ul className="item-list">
         {items.map((item) => (

@@ -3,7 +3,7 @@ import { formatDay } from '../lib/dates.js';
 import { parseInput } from '../lib/parseInput.js';
 import { newGoal, newItem } from '../state/reducer.js';
 import { useStore } from '../state/store.jsx';
-import { RepeatIcon, SendIcon, XIcon } from './icons.jsx';
+import { ArrowUpIcon, RepeatIcon, XIcon } from './icons.jsx';
 import { AREA_LABEL, REPEAT_LABEL } from './labels.js';
 import './quickadd.css';
 
@@ -79,7 +79,7 @@ export default function QuickAdd({ today }) {
           autoComplete="off"
         />
         <button type="button" className="quickadd-send" onClick={submit} aria-label="Adicionar">
-          <SendIcon />
+          <ArrowUpIcon />
         </button>
       </div>
       <div className="quickadd-meta">

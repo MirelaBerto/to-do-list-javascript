@@ -43,7 +43,7 @@ export default function Home({ today, now, area, onAreaChange, onOpenGoal }) {
         />
         <QuickAdd today={today} />
         {goals.length > 0 && (
-          <section className="block">
+          <section className="block goals-block">
             <h2 className="block-title">Metas em andamento <span>{goals.length}</span></h2>
             <div className="goal-grid">
               {goals.map((goal) => <GoalCard key={goal.id} goal={goal} today={today} onOpen={onOpenGoal} />)}

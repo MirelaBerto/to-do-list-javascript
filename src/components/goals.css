@@ -1,12 +1,11 @@
 .goal-grid { display: grid; gap: 10px; }
 
 .goal-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--ink);
+  color: #fff;
   border-radius: var(--radius);
-  padding: 14px;
+  padding: 16px 16px 14px;
 }
-
 .goal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .goal-title {
   display: flex;
@@ -15,37 +14,42 @@
   background: none;
   border: 0;
   padding: 0;
+  color: inherit;
   font-weight: 600;
+  font-size: 1rem;
   text-align: left;
+  min-width: 0;
 }
+.goal-title-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goal-tag { flex: none; font-size: 0.68rem; color: #a1a1a6; font-weight: 500; }
 
 .goal-steps { display: flex; gap: 6px; flex: none; }
 .step-btn {
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  border-radius: 8px;
-  padding: 4px 10px;
+  border: 0;
+  background: var(--ink-2);
+  color: #a1a1a6;
+  border-radius: 12px;
+  padding: 7px 11px;
   font-size: 0.85rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.step-btn.plus { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 600; }
-.goal-card.pessoal .step-btn.plus { background: var(--teal); border-color: var(--teal); color: #062a25; }
+.step-btn.plus { background: #fff; color: var(--ink); padding: 7px 13px; }
+.step-btn:active:not(:disabled) { transform: scale(0.94); }
 .step-btn:disabled { opacity: 0.35; cursor: default; }
 
-.progress {
-  height: 8px;
-  background: var(--surface-2);
-  border-radius: 999px;
-  margin: 12px 0 8px;
-  overflow: hidden;
-}
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--purple-2), var(--purple));
-  border-radius: 999px;
-  transition: width 0.3s ease;
-}
-.goal-card.pessoal .progress-fill { background: linear-gradient(90deg, #138a7c, var(--teal)); }
+.progress { height: 8px; background: #333; border-radius: 999px; margin: 14px 0 8px; overflow: hidden; }
+.progress-fill { height: 100%; background: #fff; border-radius: 999px; transition: width 0.3s ease; }
 
-.goal-info { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); }
-.goal-pace { margin: 6px 0 0; font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+.goal-info { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: #a1a1a6; }
+.goal-pace { margin: 6px 0 0; font-size: 0.75rem; color: #a1a1a6; }
+
+/* Conquistadas: cartão branco */
+.achieved .goal-card { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.achieved .progress { background: var(--soft); }
+.achieved .progress-fill { background: var(--ink); }
+.achieved .goal-info, .achieved .goal-tag { color: var(--muted); }
+.achieved .step-btn { background: var(--soft); color: var(--muted); }
+.achieved .step-btn.plus { background: var(--ink); color: #fff; }
+.goal-grid > * { min-width: 0; }
+.goal-title { flex: 1; }
