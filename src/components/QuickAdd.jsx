@@ -68,7 +68,10 @@ export default function QuickAdd({ today }) {
           aria-label="Anote algo"
           placeholder='Anote algo… ex: "entregar relatório sexta #trabalho"'
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            if (!e.target.value.trim()) setIgnore([]);
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') submit();
             if (e.key === 'Escape') { setText(''); setIgnore([]); }

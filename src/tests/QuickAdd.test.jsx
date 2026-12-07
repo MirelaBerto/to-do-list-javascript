@@ -52,3 +52,12 @@ test('a #tag does not change the default area for the next item', () => {
   fireEvent.change(input, { target: { value: 'bolo' } });
   expect(screen.getByTestId('preview').textContent).toContain('Pessoal');
 });
+
+test('F1 removed chip does not leak into the next item after clearing text', () => {
+  const input = setup();
+  fireEvent.change(input, { target: { value: 'segunda reunião' } });
+  fireEvent.click(screen.getByRole('button', { name: /remover/i }));
+  fireEvent.change(input, { target: { value: '' } });
+  fireEvent.change(input, { target: { value: 'dentista amanhã' } });
+  expect(screen.getByTestId('preview').textContent).toContain('amanhã');
+});

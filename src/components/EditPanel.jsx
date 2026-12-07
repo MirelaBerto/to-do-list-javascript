@@ -25,6 +25,7 @@ export default function EditPanel({ item, onClose }) {
         time: form.time || null,
         area: form.area,
         repeat: form.repeat && form.date ? form.repeat : null,
+        repeatDay: form.date === (item.date ?? '') ? item.repeatDay ?? null : null,
       },
     });
     onClose();

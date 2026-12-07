@@ -34,7 +34,7 @@ export default function Settings({ onClose }) {
     a.href = url;
     a.download = `planner-mb-backup-${toDay(new Date())}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   async function importBackup(e) {

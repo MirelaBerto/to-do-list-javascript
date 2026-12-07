@@ -24,7 +24,7 @@ describe('loadState', () => {
     const storage = memoryStorage();
     const state = { ...initialState, items: [{ id: '1', title: 'a' }] };
     saveState(state, storage);
-    expect(loadState(storage).items).toEqual([{ id: '1', title: 'a' }]);
+    expect(loadState(storage).items).toEqual([expect.objectContaining({ id: '1', title: 'a', area: 'pessoal', date: null })]);
   });
 });
 

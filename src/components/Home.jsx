@@ -25,7 +25,7 @@ export default function Home({ today, now, area, onOpenGoal }) {
   const goals = state.goals.filter((goal) => goal.current < goal.total && (area === 'tudo' || goal.area === area));
 
   function toggle(item) {
-    dispatch({ type: 'TOGGLE_ITEM', id: item.id, now: new Date().toISOString() });
+    dispatch({ type: 'TOGGLE_ITEM', id: item.id, now: new Date().toISOString(), today });
     if (item.done) return;
     const message = item.repeat ? 'Feito! Próxima data agendada' : 'Concluído';
     setToast({ message, onUndo: () => dispatch({ type: 'RESTORE_ITEM', item }) });

@@ -52,7 +52,15 @@ export function reducer(state, action) {
       return {
         ...state,
         items: mapById(state.items, action.id, (it) => {
-          if (!it.done && it.repeat && it.date) return { ...it, date: nextOccurrence(it.date, it.repeat) };
+          if (!it.done && it.repeat && it.date) {
+            const anchor = it.repeatDay ?? Number(it.date.slice(8));
+            let date = nextOccurrence(it.date, it.repeat, anchor);
+            // Se estava atrasado várias vezes, pula direto para hoje ou depois.
+            for (let i = 0; action.today && date < action.today && i < 1000; i++) {
+              date = nextOccurrence(date, it.repeat, anchor);
+            }
+            return { ...it, date, repeatDay: anchor };
+          }
           return it.done ? { ...it, done: false, doneAt: null } : { ...it, done: true, doneAt: action.now };
         }),
       };

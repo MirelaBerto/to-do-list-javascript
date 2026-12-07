@@ -8,6 +8,11 @@ const START = '(?<![\\p{L}\\d])';
 const END = '(?![\\p{L}\\d])';
 const TRAILING_CONNECTORS = new Set(['ate', 'na', 'no', 'dia', 'as', 'de', 'em', 'para', 'pra', 'a', 'e']);
 const HOLE = '\u0000';
+// "segunda via", "quarta parte"… são ordinais, não dias da semana.
+const ORDINAL_NEXT = /^\s+(via|chamada|parte|vez|opcao|etapa|fase|edicao|tentativa|rodada|versao)(?![\p{L}\d])/u;
+// "1/2 kg" é fração, não data.
+const AFTER_FRACTION = /^\s*(kg|g|l|ml|xicaras?|copos?|colher(es)?|pizza|bolo)(?![\p{L}\d])/u;
+const after = (str, m) => str.slice(m.index + m[0].length);
 
 // Minúsculas e sem acento, caractere por caractere (mesmo comprimento do original).
 function normalize(text) {
@@ -73,6 +78,7 @@ export function parseInput(text, { today, defaultArea = 'pessoal', ignore = [] }
     // dd/mm ou dd/mm/aaaa
     if (!date) {
       take(/(?<![\d/])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?![\d/])/u, (m) => {
+        if (/nota\s*$/u.test(avail.slice(0, m.index)) || AFTER_FRACTION.test(after(avail, m))) return false;
         const d = Number(m[1]);
         const mo = Number(m[2]);
         let y = m[3] ? Number(m[3]) : Number(today.slice(0, 4));
@@ -94,6 +100,7 @@ export function parseInput(text, { today, defaultArea = 'pessoal', ignore = [] }
     // Dia da semana
     if (!date) {
       take(re(`(?:(?:na|no|ate|para|pra) )?${WEEKDAY}`), (m) => {
+        if (ORDINAL_NEXT.test(after(avail, m))) return false;
         date = nextWeekday(today, WEEKDAY_INDEX[m[1]]);
       });
     }
@@ -109,9 +116,11 @@ export function parseInput(text, { today, defaultArea = 'pessoal', ignore = [] }
     });
   } else if (!skip.has('time')) {
     // Horário: "às 19h", "19h30", "19:30"
-    take(/(?<![\p{L}\d])(?:as )?(\d{1,2})(?::(\d{2})|h(\d{2})?)(?![\p{L}\d])/u, (m) => {
-      const h = Number(m[1]);
-      const min = Number(m[2] ?? m[3] ?? 0);
+    take(/(?<![\p{L}\d])(?:(as) )?(\d{1,2})(?::(\d{2})|h(\d{2})?)(?![\p{L}\d])/u, (m) => {
+      const h = Number(m[2]);
+      const min = Number(m[3] ?? m[4] ?? 0);
+      // "estudar 2h" é duração; "às 2h" ou "2:00" é horário.
+      if (!m[1] && m[3] === undefined && m[4] === undefined && h <= 6) return false;
       if (h > 23 || min > 59) return false;
       time = `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
     });
