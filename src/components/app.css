@@ -253,3 +253,45 @@
 @media (max-width: 520px) {
   .form-row { flex-direction: column; }
 }
+
+/* Abas: topo no desktop, barra inferior no celular */
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: auto;
+  margin-left: 12px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.tab.active { color: var(--text); background: var(--surface-2); }
+.tab.active svg { color: var(--purple); }
+
+.goals-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.goals-head .greeting { margin: 0; }
+.achieved .progress-fill { background: linear-gradient(90deg, #b8860b, #ffd166) !important; }
+
+@media (max-width: 719px) {
+  .tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    z-index: 20;
+    justify-content: space-around;
+    background: rgba(22, 22, 22, 0.92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tab { flex: 1; flex-direction: column; gap: 2px; font-size: 0.72rem; background: transparent !important; }
+}

@@ -103,3 +103,7 @@ describe('ignore option (chip removed in preview)', () => {
       .toMatchObject({ title: 'Faxina toda semana', repeat: null, date: null });
   });
 });
+
+test('goal keeps the unit in the title when the title would be a single word', () => {
+  expect(p('meta: ler 12 livros')).toMatchObject({ title: 'Ler livros', total: 12, unit: 'livros' });
+});

@@ -44,6 +44,8 @@ export function parseInput(text, { today, defaultArea = 'pessoal', ignore = [] }
   let repeat = null;
   let total = 1;
   let unit = null;
+  let unitStart = -1;
+  let unitLen = 0;
 
   take(/^\s*meta\s*:/u, () => { kind = 'goal'; });
 
@@ -102,6 +104,8 @@ export function parseInput(text, { today, defaultArea = 'pessoal', ignore = [] }
       total = Math.max(1, Number(m[1]));
       const start = m.index + m[1].length + 1;
       unit = original.slice(start, start + m[2].length).join('');
+      unitStart = start;
+      unitLen = m[2].length;
     });
   } else if (!skip.has('time')) {
     // Horário: "às 19h", "19h30", "19:30"
@@ -114,7 +118,12 @@ export function parseInput(text, { today, defaultArea = 'pessoal', ignore = [] }
   }
   if (kind === 'item' && (time || repeat) && !date && !skip.has('date')) date = today;
 
-  const title = buildTitle(original, avail);
+  let title = buildTitle(original, avail);
+  // "meta: ler 12 livros" → "Ler livros" em vez de só "Ler".
+  if (unit && title.split(' ').length <= 1) {
+    avail = avail.slice(0, unitStart) + 'x'.repeat(unitLen) + avail.slice(unitStart + unitLen);
+    title = buildTitle(original, avail);
+  }
 
   if (kind === 'goal') {
     return { kind, title, area, total, unit, deadline: date };
