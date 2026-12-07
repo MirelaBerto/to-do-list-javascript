@@ -56,5 +56,6 @@ describe('formatDay', () => {
     expect(formatDay('2026-12-08', '2026-12-07')).toBe('amanhã');
     expect(formatDay('2026-12-06', '2026-12-07')).toBe('ontem');
     expect(formatDay('2026-12-11', '2026-12-07')).toBe('sex 11/12');
+    expect(formatDay('2027-12-05', '2026-12-07')).toBe('dom 05/12/27');
   });
 });

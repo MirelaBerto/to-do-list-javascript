@@ -64,5 +64,6 @@ export function formatDay(day, today) {
   if (diff === 1) return 'amanhã';
   if (diff === -1) return 'ontem';
   const date = parseDay(day);
-  return `${WEEKDAYS_SHORT[date.getDay()]} ${pad(date.getDate())}/${pad(date.getMonth() + 1)}`;
+  const label = `${WEEKDAYS_SHORT[date.getDay()]} ${pad(date.getDate())}/${pad(date.getMonth() + 1)}`;
+  return day.slice(0, 4) === today.slice(0, 4) ? label : `${label}/${day.slice(2, 4)}`;
 }

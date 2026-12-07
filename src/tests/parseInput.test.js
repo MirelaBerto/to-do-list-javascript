@@ -88,3 +88,18 @@ describe('goals', () => {
 test('emoji in text survives and offsets stay aligned', () => {
   expect(p('🎂 bolo da vó amanhã às 15h')).toMatchObject({ title: '🎂 bolo da vó', date: '2026-12-08', time: '15:00' });
 });
+
+describe('ignore option (chip removed in preview)', () => {
+  test('ignored date keeps the word in the title', () => {
+    expect(parseInput('segunda reunião', { today, defaultArea: 'pessoal', ignore: ['date'] }))
+      .toMatchObject({ title: 'Segunda reunião', date: null });
+  });
+  test('ignored time keeps text and does not imply today', () => {
+    expect(parseInput('ler capítulo 3h', { today, defaultArea: 'pessoal', ignore: ['time'] }))
+      .toMatchObject({ title: 'Ler capítulo 3h', time: null, date: null });
+  });
+  test('ignored repeat drops recurrence', () => {
+    expect(parseInput('faxina toda semana', { today, defaultArea: 'pessoal', ignore: ['repeat'] }))
+      .toMatchObject({ title: 'Faxina toda semana', repeat: null, date: null });
+  });
+});

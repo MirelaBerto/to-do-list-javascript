@@ -1,0 +1,51 @@
+.goal-grid { display: grid; gap: 10px; }
+
+.goal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.goal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.goal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+.goal-steps { display: flex; gap: 6px; flex: none; }
+.step-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.step-btn.plus { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 600; }
+.goal-card.pessoal .step-btn.plus { background: var(--teal); border-color: var(--teal); color: #062a25; }
+.step-btn:disabled { opacity: 0.35; cursor: default; }
+
+.progress {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  margin: 12px 0 8px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple-2), var(--purple));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.goal-card.pessoal .progress-fill { background: linear-gradient(90deg, #138a7c, var(--teal)); }
+
+.goal-info { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); }
+.goal-pace { margin: 6px 0 0; font-size: 0.8rem; color: var(--text-muted); font-style: italic; }

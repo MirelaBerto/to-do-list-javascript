@@ -22,7 +22,8 @@ function re(source) {
  * Interpreta uma frase do chat rápido.
  * @returns {{kind:'item', title, area, date, time, repeat} | {kind:'goal', title, area, total, unit, deadline}}
  */
-export function parseInput(text, { today, defaultArea = 'pessoal' }) {
+export function parseInput(text, { today, defaultArea = 'pessoal', ignore = [] }) {
+  const skip = new Set(ignore);
   const chars = Array.from(text);
   let avail = normalize(text);
   const original = chars;
@@ -51,45 +52,49 @@ export function parseInput(text, { today, defaultArea = 'pessoal' }) {
   });
 
   // Repetição
-  take(re('todo ano'), () => { repeat = 'anual'; });
-  take(re('todo mes'), () => { repeat = 'mensal'; });
-  take(re('toda semana'), () => { repeat = 'semanal'; });
-  take(re(`tod[oa] ${WEEKDAY}`), (m) => {
-    repeat = 'semanal';
-    date = nextWeekday(today, WEEKDAY_INDEX[m[1]]);
-  });
-
-  // Datas relativas
-  if (!date) take(re('(?:para |pra )?depois de amanha'), () => { date = addDays(today, 2); });
-  if (!date) take(re('(?:para |pra )?amanha'), () => { date = addDays(today, 1); });
-  if (!date) take(re('(?:para |pra )?hoje'), () => { date = today; });
-
-  // dd/mm ou dd/mm/aaaa
-  if (!date) {
-    take(/(?<![\d/])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?![\d/])/u, (m) => {
-      const d = Number(m[1]);
-      const mo = Number(m[2]);
-      let y = m[3] ? Number(m[3]) : Number(today.slice(0, 4));
-      if (!m[3] && makeDay(y, mo, d) < today) y += 1;
-      if (!isValidDay(y, mo, d)) return false;
-      date = makeDay(y, mo, d);
-    });
-  }
-
-  // dia N
-  if (!date) {
-    take(re('dia (\\d{1,2})'), (m) => {
-      const found = nextDayOfMonth(today, Number(m[1]));
-      if (!found) return false;
-      date = found;
-    });
-  }
-
-  // Dia da semana
-  if (!date) {
-    take(re(`(?:(?:na|no|ate|para|pra) )?${WEEKDAY}`), (m) => {
+  if (!skip.has('repeat')) {
+    take(re('todo ano'), () => { repeat = 'anual'; });
+    take(re('todo mes'), () => { repeat = 'mensal'; });
+    take(re('toda semana'), () => { repeat = 'semanal'; });
+    take(re(`tod[oa] ${WEEKDAY}`), (m) => {
+      repeat = 'semanal';
       date = nextWeekday(today, WEEKDAY_INDEX[m[1]]);
     });
+  }
+
+  // Datas relativas
+  if (!skip.has('date')) {
+    if (!date) take(re('(?:para |pra )?depois de amanha'), () => { date = addDays(today, 2); });
+    if (!date) take(re('(?:para |pra )?amanha'), () => { date = addDays(today, 1); });
+    if (!date) take(re('(?:para |pra )?hoje'), () => { date = today; });
+
+    // dd/mm ou dd/mm/aaaa
+    if (!date) {
+      take(/(?<![\d/])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?![\d/])/u, (m) => {
+        const d = Number(m[1]);
+        const mo = Number(m[2]);
+        let y = m[3] ? Number(m[3]) : Number(today.slice(0, 4));
+        if (!m[3] && makeDay(y, mo, d) < today) y += 1;
+        if (!isValidDay(y, mo, d)) return false;
+        date = makeDay(y, mo, d);
+      });
+    }
+
+    // dia N
+    if (!date) {
+      take(re('dia (\\d{1,2})'), (m) => {
+        const found = nextDayOfMonth(today, Number(m[1]));
+        if (!found) return false;
+        date = found;
+      });
+    }
+
+    // Dia da semana
+    if (!date) {
+      take(re(`(?:(?:na|no|ate|para|pra) )?${WEEKDAY}`), (m) => {
+        date = nextWeekday(today, WEEKDAY_INDEX[m[1]]);
+      });
+    }
   }
 
   if (kind === 'goal') {
@@ -98,7 +103,7 @@ export function parseInput(text, { today, defaultArea = 'pessoal' }) {
       const start = m.index + m[1].length + 1;
       unit = original.slice(start, start + m[2].length).join('');
     });
-  } else {
+  } else if (!skip.has('time')) {
     // Horário: "às 19h", "19h30", "19:30"
     take(/(?<![\p{L}\d])(?:as )?(\d{1,2})(?::(\d{2})|h(\d{2})?)(?![\p{L}\d])/u, (m) => {
       const h = Number(m[1]);
@@ -106,8 +111,8 @@ export function parseInput(text, { today, defaultArea = 'pessoal' }) {
       if (h > 23 || min > 59) return false;
       time = `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
     });
-    if ((time || repeat) && !date) date = today;
   }
+  if (kind === 'item' && (time || repeat) && !date && !skip.has('date')) date = today;
 
   const title = buildTitle(original, avail);
 
