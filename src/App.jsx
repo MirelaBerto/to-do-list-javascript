@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import AreaFilter from './components/AreaFilter.jsx';
 import GoalForm from './components/GoalForm.jsx';
 import Goals from './components/Goals.jsx';
 import Home from './components/Home.jsx';
 import Settings from './components/Settings.jsx';
-import { GearIcon } from './components/icons.jsx';
 import Tabs from './components/Tabs.jsx';
 import { useReminders } from './hooks/useReminders.js';
 import { useToday } from './hooks/useToday.js';
@@ -19,23 +17,12 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   useReminders({ today, now });
 
+  const pageProps = { today, area, onAreaChange: setArea, onOpenGoal: setGoalForm };
+
   return (
     <div className="app">
-      <header className="app-header">
-        <h1 className="brand">Planner <span>| MB</span></h1>
-        <Tabs value={tab} onChange={setTab} />
-        <div className="header-actions">
-          <AreaFilter value={area} onChange={setArea} />
-          <button type="button" className="icon-btn" aria-label="Configurações" onClick={() => setSettingsOpen(true)}>
-            <GearIcon />
-          </button>
-        </div>
-      </header>
-      <main className="app-main">
-        {tab === 'inicio'
-          ? <Home today={today} now={now} area={area} onOpenGoal={setGoalForm} />
-          : <Goals today={today} area={area} onOpenGoal={setGoalForm} />}
-      </main>
+      {tab === 'inicio' ? <Home now={now} {...pageProps} /> : <Goals {...pageProps} />}
+      <Tabs value={tab} onChange={setTab} onSettings={() => setSettingsOpen(true)} />
       {settingsOpen && <Settings onClose={() => setSettingsOpen(false)} />}
       {goalForm !== undefined && <GoalForm goal={goalForm} onClose={() => setGoalForm(undefined)} />}
     </div>
