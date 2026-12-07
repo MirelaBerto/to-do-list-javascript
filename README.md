@@ -19,8 +19,9 @@ Nasceu como um To-Do List em HTML, CSS e JavaScript puro e evoluiu para uma apli
 ✔ **Notificações** do navegador no horário dos compromissos (com a aba aberta)  
 ✔ **Desfazer** ao concluir algo sem querer  
 ✔ **Backup**: exporte e importe seus dados em JSON  
+✔ **Instalável no celular e no computador (PWA)**: ícone na tela inicial, tela cheia e funciona sem internet  
 ✔ Tudo salvo no navegador (localStorage), sem login  
-✔ Tema escuro e layout responsivo (celular e desktop)
+✔ Visual preto e branco no estilo app, responsivo (celular e desktop)
 
 💬 Exemplos do chat rápido
 
@@ -39,6 +40,7 @@ Também entende `hoje`, `amanhã`, `depois de amanhã`, `20/12`, `20/12/2027`, `
 - Vite
 - Vitest + Testing Library (testes automatizados)
 - CSS puro com variáveis
+- PWA com vite-plugin-pwa (Workbox)
 - GitHub Actions + GitHub Pages (deploy automático)
 
 ▶️ Como rodar localmente
@@ -55,6 +57,12 @@ npm run build    # gera a versão de produção em dist/
 A cada push na branch `main`, o GitHub Actions roda os testes, gera o build e publica no GitHub Pages.
 Para isso funcionar, em **Settings → Pages** do repositório o campo **Source** deve estar como **GitHub Actions**.
 
+📲 Instalar no celular
+
+- **iPhone (Safari):** Compartilhar → “Adicionar à Tela de Início”
+- **Android (Chrome):** menu ⋮ → “Instalar app”
+- **Computador (Chrome/Edge):** ícone de instalar na barra de endereço
+
 📚 Aprendizados
 
 - Componentização e gerenciamento de estado com React (`useReducer` + Context)
@@ -63,4 +71,5 @@ Para isso funcionar, em **Settings → Pages** do repositório o campo **Source*
 - Testes automatizados com TDD (Vitest e Testing Library)
 - Persistência com localStorage e migração de dados da versão antiga
 - Notification API do navegador
+- Progressive Web App: manifest, service worker e cache offline
 - CI/CD com GitHub Actions e GitHub Pages

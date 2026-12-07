@@ -409,3 +409,6 @@
   .col-left, .col-right { display: contents; }
   .goals-block { order: 10; }
 }
+.install-help { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+.install-help p { margin: 0; }
+.install-help strong { color: var(--ink); font-weight: 600; }

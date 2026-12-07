@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { toDay } from '../lib/dates.js';
 import { validateBackup } from '../state/storage.js';
+import { useInstall } from '../hooks/useInstall.js';
 import { useStore } from '../state/store.jsx';
 import Modal from './Modal.jsx';
 
@@ -9,6 +10,7 @@ const supported = typeof Notification !== 'undefined';
 export default function Settings({ onClose }) {
   const { state, dispatch } = useStore();
   const [message, setMessage] = useState(null);
+  const { canInstall, installed, install } = useInstall();
   const permission = supported ? Notification.permission : 'unsupported';
   const enabled = state.settings.notifications && permission === 'granted';
 
@@ -67,6 +69,23 @@ export default function Settings({ onClose }) {
               onChange={(e) => dispatch({ type: 'SET_SETTINGS', changes: { name: e.target.value } })}
             />
           </label>
+        </section>
+        <section>
+          <h3>App</h3>
+          {installed ? (
+            <p className="muted">O planner já está instalado neste aparelho. ✓</p>
+          ) : canInstall ? (
+            <>
+              <p className="muted">Instale para abrir pelo ícone na tela inicial, em tela cheia e até sem internet.</p>
+              <button type="button" className="btn primary" onClick={install}>Instalar app</button>
+            </>
+          ) : (
+            <div className="install-help">
+              <p><strong>iPhone (Safari):</strong> toque em Compartilhar <span aria-hidden="true">⎋</span> e depois em “Adicionar à Tela de Início”.</p>
+              <p><strong>Android (Chrome):</strong> toque no menu ⋮ e depois em “Instalar app”.</p>
+              <p><strong>Computador (Chrome/Edge):</strong> clique no ícone de instalar na barra de endereço.</p>
+            </div>
+          )}
         </section>
         <section>
           <h3>Lembretes</h3>
