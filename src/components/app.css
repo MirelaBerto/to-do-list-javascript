@@ -295,3 +295,15 @@
   }
   .tab { flex: 1; flex-direction: column; gap: 2px; font-size: 0.72rem; background: transparent !important; }
 }
+
+/* Configurações */
+.settings { display: flex; flex-direction: column; gap: 18px; }
+.settings h3 { margin: 0 0 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.settings .muted { margin: 0 0 10px; color: var(--text-muted); font-size: 0.9rem; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+.switch-row small { display: block; color: var(--text-muted); font-size: 0.8rem; margin-top: 2px; }
+.switch-row input { width: 20px; height: 20px; accent-color: var(--purple); flex: none; }
+.settings-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.file-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.settings-message { margin: 0; color: #ff6b66; font-size: 0.9rem; }
