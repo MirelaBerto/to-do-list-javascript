@@ -1,6 +1,8 @@
-📋 To-Do List | MB
+📋 Planner | MB
 
-Uma aplicação simples e funcional de lista de tarefas desenvolvida para praticar conceitos iniciais de HTML, CSS e JavaScript, incluindo manipulação do DOM e uso de localStorage para salvar dados no navegador.
+Um planner pessoal simples e objetivo, inspirado no Notion porém sem complicação: você escreve do seu jeito, e ele organiza e te lembra do que fazer. Serve para demandas do trabalho, compromissos pessoais e metas de longo prazo.
+
+Nasceu como um To-Do List em HTML, CSS e JavaScript puro e evoluiu para uma aplicação em React.
 
 🚀 Demonstração
 
@@ -9,31 +11,56 @@ Uma aplicação simples e funcional de lista de tarefas desenvolvida para pratic
 
 🧠 Funcionalidades
 
-✔ Adicionar novas tarefas  
-✔ Validar tarefas duplicadas  
-✔ Marcar como concluída (remover)  
-✔ Salvar tudo no localStorage  
-✔ Interface moderna e responsiva  
-✔ Feedback visual ao passar o mouse  
-✔ Cores em tema escuro (dark mode)
+✔ **Chat rápido**: escreva uma frase e o app entende data, horário, área e repetição  
+✔ **Painel do dia**: ao abrir, mostra o que está Atrasado, Hoje, Próximos 7 dias e Sem data  
+✔ **Trabalho e Pessoal**: separe e filtre suas coisas por área  
+✔ **Compromissos que repetem**: toda semana, todo mês ou todo ano  
+✔ **Metas** com barra de progresso, botão +1 e o ritmo para bater o prazo  
+✔ **Notificações** do navegador no horário dos compromissos (com a aba aberta)  
+✔ **Desfazer** ao concluir algo sem querer  
+✔ **Backup**: exporte e importe seus dados em JSON  
+✔ Tudo salvo no navegador (localStorage), sem login  
+✔ Tema escuro e layout responsivo (celular e desktop)
+
+💬 Exemplos do chat rápido
+
+| Você escreve | O planner entende |
+|---|---|
+| `entregar relatório até sexta #trabalho` | Trabalho · próxima sexta |
+| `aniversário da Ana dia 15 às 20h` | Pessoal · dia 15 · 20:00 |
+| `igreja todo domingo às 18h` | Pessoal · todo domingo · 18:00 |
+| `meta: terminar curso de React 40 aulas até 31/03` | Meta · 0/40 aulas · prazo 31/03 |
+
+Também entende `hoje`, `amanhã`, `depois de amanhã`, `20/12`, `20/12/2027`, `19h30`, `19:30`, `todo mês`, `todo ano`, `#t` e `#p`. Antes de salvar, o app mostra o que entendeu, e dá para remover qualquer parte com um clique.
 
 🛠 Tecnologias utilizadas
-HTML5
-CSS3 (Flexbox, variáveis de cores, responsividade)
-JavaScript (DOM, Eventos, LocalStorage)
 
-📸 Preview
+- React 18
+- Vite
+- Vitest + Testing Library (testes automatizados)
+- CSS puro com variáveis
+- GitHub Actions + GitHub Pages (deploy automático)
 
-<img width="1536" height="1024" alt="ChatGPT Image 2 de abr  de 2026, 15_43_35" src="https://github.com/user-attachments/assets/e624f648-9509-403e-b717-acd61de5a0f1" />
+▶️ Como rodar localmente
+
+```bash
+npm install
+npm run dev      # abre em http://localhost:5173/to-do-list-javascript/
+npm test         # roda os testes
+npm run build    # gera a versão de produção em dist/
+```
+
+🌐 Deploy
+
+A cada push na branch `main`, o GitHub Actions roda os testes, gera o build e publica no GitHub Pages.
+Para isso funcionar, em **Settings → Pages** do repositório o campo **Source** deve estar como **GitHub Actions**.
 
 📚 Aprendizados
 
-Durante o desenvolvimento deste projeto, pratiquei:
-
-- Manipulação do DOM com JavaScript  
-- Estrutura de layout usando Flexbox  
-- Criação de componentes reutilizáveis (botões, inputs)  
-- Lógica de validação e listas dinâmicas  
-- Salvamento de dados com localStorage  
-- Versionamento com Git e GitHub  
-- Publicação de projetos com GitHub Pages
+- Componentização e gerenciamento de estado com React (`useReducer` + Context)
+- Interpretação de linguagem natural em português com expressões regulares
+- Lógica de datas sem bibliotecas (dias da semana, repetição, fim de mês)
+- Testes automatizados com TDD (Vitest e Testing Library)
+- Persistência com localStorage e migração de dados da versão antiga
+- Notification API do navegador
+- CI/CD com GitHub Actions e GitHub Pages

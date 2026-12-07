@@ -1,0 +1,19 @@
+import { useEffect } from 'react';
+
+export default function Toast({ toast, onClose }) {
+  useEffect(() => {
+    if (!toast) return undefined;
+    const id = setTimeout(onClose, 5000);
+    return () => clearTimeout(id);
+  }, [toast, onClose]);
+
+  if (!toast) return null;
+  return (
+    <div className="toast" role="status">
+      <span>{toast.message}</span>
+      {toast.onUndo && (
+        <button type="button" onClick={() => { toast.onUndo(); onClose(); }}>Desfazer</button>
+      )}
+    </div>
+  );
+}
